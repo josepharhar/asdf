@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<meta charset=utf-8>
+
+<p>This is a demo of the <a href="https://open-ui.org/components/filterable-select.explainer/">filterable select</a> feature. Below are some filterable selects:</p>
+
+<p>
+<label for=fruits>Fruits</label>
+<select id=fruits>
+  <input>
+</select>
+</p>
+
+<p>
+<label for=countries>Countries</label>
+<select id=countries>
+  <input>
+</select>
+</p>
+
+<p>
+<label for=timezones>Time zones</label>
+<select id=timezones>
+  <input>
+</select>
+</p>
+
+<script>
+const fruitnames = [
+  'açaí', 'acerola', 'apple', 'apricot', 'avocado', 'banana', 'blackberry',
+  'blackcurrant', 'blood orange', 'blueberry', 'boysenberry', 'breadfruit',
+  'cantaloupe', 'cherimoya', 'cherry', 'clementine', 'cloudberry', 'coconut',
+  'cranberry', 'custard apple', 'date', 'dragon fruit', 'durian',
+  'elderberry', 'feijoa', 'fig', 'gooseberry', 'grape', 'grapefruit', 'guava',
+  'honeydew', 'huckleberry', 'jabuticaba', 'jackfruit', 'jujube', 'kiwano',
+  'kiwi', 'kumquat', 'lemon', 'lime', 'lingonberry', 'longan', 'loquat',
+  'lychee', 'mandarin', 'mango', 'mangosteen', 'marionberry', 'miracle fruit',
+  'mulberry', 'nectarine', 'olive', 'orange', 'papaya', 'passion fruit',
+  'pawpaw', 'peach', 'pear', 'persimmon', 'pineapple', 'plantain', 'plum',
+  'pomegranate', 'pomelo', 'prickly pear', 'quince', 'rambutan', 'raspberry',
+  'redcurrant', 'salak', 'sapodilla', 'satsuma', 'soursop', 'star fruit',
+  'strawberry', 'tamarillo', 'tamarind', 'tangelo', 'tangerine', 'ugli fruit',
+  'watermelon', 'yuzu',
+];
+
+const countrynames = [
+  'Afghanistan', 'Albania', 'Algeria', 'Andorra', 'Angola',
+  'Antigua and Barbuda', 'Argentina', 'Armenia', 'Australia', 'Austria',
+  'Azerbaijan', 'Bahamas', 'Bahrain', 'Bangladesh', 'Barbados', 'Belarus',
+  'Belgium', 'Belize', 'Benin', 'Bhutan', 'Bolivia', 'Bosnia and Herzegovina',
+  'Botswana', 'Brazil', 'Brunei', 'Bulgaria', 'Burkina Faso', 'Burundi',
+  'Cabo Verde', 'Cambodia', 'Cameroon', 'Canada', 'Central African Republic',
+  'Chad', 'Chile', 'China', 'Colombia', 'Comoros', 'Congo', 'Costa Rica',
+  'Côte d\'Ivoire', 'Croatia', 'Cuba', 'Cyprus', 'Czechia',
+  'Democratic Republic of the Congo', 'Denmark', 'Djibouti', 'Dominica',
+  'Dominican Republic', 'Ecuador', 'Egypt', 'El Salvador', 'Equatorial Guinea',
+  'Eritrea', 'Estonia', 'Eswatini', 'Ethiopia', 'Fiji', 'Finland', 'France',
+  'Gabon', 'Gambia', 'Georgia', 'Germany', 'Ghana', 'Greece', 'Grenada',
+  'Guatemala', 'Guinea', 'Guinea-Bissau', 'Guyana', 'Haiti', 'Honduras',
+  'Hungary', 'Iceland', 'India', 'Indonesia', 'Iran', 'Iraq', 'Ireland',
+  'Israel', 'Italy', 'Jamaica', 'Japan', 'Jordan', 'Kazakhstan', 'Kenya',
+  'Kiribati', 'Kuwait', 'Kyrgyzstan', 'Laos', 'Latvia', 'Lebanon', 'Lesotho',
+  'Liberia', 'Libya', 'Liechtenstein', 'Lithuania', 'Luxembourg', 'Madagascar',
+  'Malawi', 'Malaysia', 'Maldives', 'Mali', 'Malta', 'Marshall Islands',
+  'Mauritania', 'Mauritius', 'Mexico', 'Micronesia', 'Moldova', 'Monaco',
+  'Mongolia', 'Montenegro', 'Morocco', 'Mozambique', 'Myanmar', 'Namibia',
+  'Nauru', 'Nepal', 'Netherlands', 'New Zealand', 'Nicaragua', 'Niger',
+  'Nigeria', 'North Korea', 'North Macedonia', 'Norway', 'Oman', 'Pakistan',
+  'Palau', 'Panama', 'Papua New Guinea', 'Paraguay', 'Peru', 'Philippines',
+  'Poland', 'Portugal', 'Qatar', 'Romania', 'Russia', 'Rwanda',
+  'Saint Kitts and Nevis', 'Saint Lucia', 'Saint Vincent and the Grenadines',
+  'Samoa', 'San Marino', 'São Tomé and Príncipe', 'Saudi Arabia', 'Senegal',
+  'Serbia', 'Seychelles', 'Sierra Leone', 'Singapore', 'Slovakia', 'Slovenia',
+  'Solomon Islands', 'Somalia', 'South Africa', 'South Korea', 'South Sudan',
+  'Spain', 'Sri Lanka', 'Sudan', 'Suriname', 'Sweden', 'Switzerland', 'Syria',
+  'Tajikistan', 'Tanzania', 'Thailand', 'Timor-Leste', 'Togo', 'Tonga',
+  'Trinidad and Tobago', 'Tunisia', 'Türkiye', 'Turkmenistan', 'Tuvalu',
+  'Uganda', 'Ukraine', 'United Arab Emirates', 'United Kingdom',
+  'United States', 'Uruguay', 'Uzbekistan', 'Vanuatu', 'Venezuela', 'Vietnam',
+  'Yemen', 'Zambia', 'Zimbabwe',
+];
+
+// Every IANA time zone the browser knows about, e.g. "America/Los_Angeles".
+const timezonenames = Intl.supportedValuesOf('timeZone');
+
+function addOptions(selectId, names) {
+  const select = document.getElementById(selectId);
+  for (const name of names) {
+    const option = document.createElement('option');
+    option.textContent = name;
+    select.appendChild(option);
+  }
+}
+
+addOptions('fruits', fruitnames);
+addOptions('countries', countrynames);
+addOptions('timezones', timezonenames);
+</script>
+
+<style>
+select, ::picker(select) {
+  appearance: base-select;
+}
+</style>
