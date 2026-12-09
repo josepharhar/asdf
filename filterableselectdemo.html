@@ -1,5 +1,31 @@
 <!DOCTYPE html>
 <meta charset=utf-8>
+<meta name=viewport content="width=device-width, initial-scale=1">
+<title>Filterable select demo</title>
+<style>
+:root {
+  /* Use the browser's light or dark default colors, following the user's preference. */
+  color-scheme: light dark;
+}
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  max-width: 40em;
+  margin: 2em auto;
+  padding: 0 1em;
+}
+label {
+  display: block;
+  font-weight: bold;
+}
+option:active-option {
+  /* Chrome's default outline for :active-option is black, which is invisible
+     in dark mode. This is the same outline Chrome uses for :focus-visible. */
+  outline: auto 1px -webkit-focus-ring-color;
+}
+</style>
+
+<h1>Filterable select demo</h1>
 
 <p>This is a demo of the <a href="https://open-ui.org/components/filterable-select.explainer/">filterable select</a> feature. Below are some filterable selects:</p>
 
@@ -79,11 +105,28 @@ const countrynames = [
   'Yemen', 'Zambia', 'Zimbabwe',
 ];
 
+// Without the feature, the HTML parser closes the <select> when it sees the
+// <input>, so the <input> ends up after the <select> instead of inside it.
+if (!document.querySelector('select > input')) {
+  const message = document.createElement('p');
+  const flagUrl = 'chrome://flags/#enable-experimental-web-platform-features';
+  const link = document.createElement('a');
+  link.href = flagUrl;
+  link.textContent = flagUrl;
+  message.append(
+      'This demo needs Chrome Canary with experimental web platform features enabled: ',
+      link);
+  document.body.replaceChildren(message);
+}
+
 // Every IANA time zone the browser knows about, e.g. "America/Los_Angeles".
 const timezonenames = Intl.supportedValuesOf('timeZone');
 
 function addOptions(selectId, names) {
   const select = document.getElementById(selectId);
+  if (!select) {
+    return;
+  }
   for (const name of names) {
     const option = document.createElement('option');
     option.textContent = name;
